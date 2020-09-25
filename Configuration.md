@@ -2,7 +2,7 @@
 
 ### **How are pods scheduled?**
 
-The Redis nodes are scheduled on K8s nodes according to the following rules:
+The Redis nodes are scheduled on K8s nodes according to pod affinity rules equivalent to the YAML configurations below.
 
 For the `leader`:
 
