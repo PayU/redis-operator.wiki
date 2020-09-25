@@ -6,7 +6,7 @@ The Redis nodes are scheduled on K8s nodes according to the following rules:
 
 For the `leader`:
 
-```
+```YAML
 podAntiAffinity:
   requiredDuringSchedulingIgnoredDuringExecution:
   - labelSelector:
@@ -30,7 +30,7 @@ podAntiAffinity:
 
 For the `slaves`:
 
-```
+```YAML
 podAntiAffinity:
   requiredDuringSchedulingIgnoredDuringExecution:
   - labelSelector:
