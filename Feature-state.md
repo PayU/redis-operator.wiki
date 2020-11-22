@@ -9,4 +9,4 @@
 - [ ] Helm chart
 - [ ] Prometheus metrics
 
-* rebalancing based on avalability zones missing, work-in-progress
+\* rebalancing based on avalability zones missing, work-in-progress
