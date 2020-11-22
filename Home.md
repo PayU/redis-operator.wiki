@@ -16,3 +16,11 @@ Development prerequisites
 * `kind`
   - **AUR**: [kind](https://aur.archlinux.org/packages/kind/)
   - **brew**: [kind](https://formulae.brew.sh/formula/kind)
+
+* `telepresence`
+  - **AUR**: [telepresence](https://aur.archlinux.org/packages/telepresence/)
+  - **brew**:
+    ```
+    brew cask install osxfuse
+    brew install datawire/blackbird/telepresence
+    ```
