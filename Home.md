@@ -1,6 +1,6 @@
 ## PayU Redis Operator
 
-In-house made operator used to manage the Redis clusters built using [kubebuilder](https://book.kubebuilder.io/).
+Kubernetes operator that manages a Redis cluster.
 
 * [Design and infrastructure](todo)
 * [Configuration](https://github.com/PayU/Redis-Operator/wiki/Configuration)
@@ -24,3 +24,15 @@ Development prerequisites
     brew cask install osxfuse
     brew install datawire/blackbird/telepresence
     ```
+
+### Giant's shoulders
+
+Kudos to all the people that make this project possible
+
+- [kubebuilder](https://book.kubebuilder.io/)
+- [controller-runtime](https://github.com/kubernetes-sigs/controller-runtime)
+- [Kubernetes](https://github.com/kubernetes/kubernetes)
+- [Redis](https://github.com/redis/redis/)
+- [kind](https://github.com/kubernetes-sigs/kind)
+- [Telepresence](https://www.telepresence.io/)
+- [CompileDaemon](https://github.com/githubnemo/CompileDaemon)
