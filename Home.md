@@ -30,7 +30,6 @@ Development prerequisites
 Kudos to all the people that make this project possible
 
 - [kubebuilder](https://book.kubebuilder.io/)
-- [controller-runtime](https://github.com/kubernetes-sigs/controller-runtime)
 - [Kubernetes](https://github.com/kubernetes/kubernetes)
 - [Redis](https://github.com/redis/redis/)
 - [kind](https://github.com/kubernetes-sigs/kind)
