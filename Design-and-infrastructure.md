@@ -1,1 +1,13 @@
 ## Design and infrastructure
+
+### Redis update
+
+The operator supports rolling updates. A rolling restart is applyed to each leader-follower group one my one, always in ascending order of the leader-number.
+1. Recreate the follower pods using the new Redis image
+2. Wait until sync between followers and leader is complete
+3. Update the leader
+      1. Do a `FAILOVER` operation on one of the followers
+      2. Recreate the leader pod as a follower of the previously promoted follower
+      3. Do a `FAILOVER` operation on the new leader
+
+`MaxSurge` and `MaxUnavailable` options are currently not supported.
