@@ -5,6 +5,7 @@
 - [x] Auto-recovery for failing nodes*
 - [ ] Rolling updates
 - [ ] Persistance
+- [ ] Scaling
 - [ ] Auto-scaling
 - [ ] Helm chart
 - [ ] Prometheus metrics
