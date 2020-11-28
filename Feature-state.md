@@ -1,6 +1,6 @@
 ### Feature state
 
-- [x] Clusterised setup with multiple leader-follower groups
+- [x] Clusterized HA setup - multiple nodes, each with multiple replicas
 - [x] HA node [ distribution ](https://github.com/PayU/Redis-Operator/wiki/Configuration) able to use multiple availability zones
 - [x] Auto-recovery for failing nodes*
 - [ ] Rolling updates
