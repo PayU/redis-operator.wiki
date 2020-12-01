@@ -12,6 +12,6 @@ The following steps are done by the RedisCluster controller during an update, se
       1. Do a `FAILOVER` operation on one of the followers so it is promoted as new leader
       2. Recreate the leader pod and add it as a follower of the node promoted during the previous step
       3. Wait for data sync
-      4. Do a `FAILOVER` operation on the new leader
+      4. Do a `FAILOVER` operation on the updated leader
 
 `MaxSurge` and `MaxUnavailable` options are currently not supported.
