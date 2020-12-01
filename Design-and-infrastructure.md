@@ -3,6 +3,9 @@
 ### Redis update
 
 The operator supports rolling updates. A rolling restart is applyed to each leader-follower group one my one, always in ascending order of the leader-number.
+
+The following steps are done by the RedisCluster controller during an update:
+
 1. Recreate the follower pods using the new Redis image
 2. Wait until sync between followers and leader is complete
 3. Update the leader
