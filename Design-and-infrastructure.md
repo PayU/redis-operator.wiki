@@ -7,10 +7,11 @@ The operator supports rolling updates. A rolling restart is applyed to each lead
 The following steps are done by the RedisCluster controller during an update, sequentially for each leader:
 
 1. Recreate the follower pods of a leader using the new Redis image
-2. Wait until sync between followers and leader is complete
+2. Wait until data sync between followers and leader is complete
 3. Update the leader
       1. Do a `FAILOVER` operation on one of the followers so it is promoted as new leader
       2. Recreate the leader pod and add it as a follower of the node promoted during the previous step
-      3. Do a `FAILOVER` operation on the new leader
+      3. Wait for data sync
+      4. Do a `FAILOVER` operation on the new leader
 
 `MaxSurge` and `MaxUnavailable` options are currently not supported.
