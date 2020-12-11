@@ -4,7 +4,7 @@
 
 The Redis nodes are scheduled on K8s nodes according to pod affinity rules equivalent to the YAML configurations below.
 
-For the `leader`:
+For the leaders:
 
 ```YAML
 podAntiAffinity:
@@ -28,7 +28,7 @@ podAntiAffinity:
       topologyKey: "failure-domain.beta.kubernetes.io/zone"
 ```
 
-For the `slaves`:
+For the followers (replicas):
 
 ```YAML
 podAntiAffinity:
@@ -52,6 +52,6 @@ podAntiAffinity:
         - key: "redis-cluster-id"
           operator: In
           values:
-          - <cluster-id>
+          - <leader-number>
       topologyKey: "failure-domain.beta.kubernetes.io/zone"
 ```
