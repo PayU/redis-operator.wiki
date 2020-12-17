@@ -7,7 +7,7 @@
 - [ ] Persistance
 - [ ] Scaling
 - [ ] Auto-scaling
-- [ ] Helm chart
+- [ ] Helm chart*
 - [ ] Prometheus metrics
 
 \* work-in-progress
