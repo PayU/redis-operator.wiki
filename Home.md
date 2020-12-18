@@ -2,7 +2,7 @@
 
 Kubernetes operator that manages a Redis cluster.
 
-* [Design and infrastructure](todo)
+* [Design and infrastructure](https://github.com/PayU/redis-operator/wiki/Design-and-infrastructure)
 * [Configuration](https://github.com/PayU/Redis-Operator/wiki/Configuration)
 
 ---
