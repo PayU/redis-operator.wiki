@@ -96,4 +96,4 @@ spec:
 Field Name                  | Mandatory        | Type                                               | Description                  
 ----------------------------|------------------|----------------------------------------------------| ------------
 prometheusExporter          | False            | Dictionary: image,port,imagePullPolicy             | Prometheus exporter side car. Recommended: https://github.com/oliver006/redis_exporter            
-initContainer               | False            | Dictionary  image,enabledHugepage,imagePullPolicy  | shai                       
+initContainer               | False            | Dictionary  image,enabledHugepage,imagePullPolicy  |                        
