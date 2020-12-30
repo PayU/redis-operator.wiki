@@ -8,6 +8,6 @@
 - [ ] Scaling
 - [ ] Auto-scaling
 - [ ] Helm chart*
-- [ ] Prometheus metrics
+- [x] Prometheus metrics
 
 \* work-in-progress
