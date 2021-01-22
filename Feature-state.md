@@ -7,7 +7,7 @@
 - [ ] Persistance
 - [ ] Scaling
 - [ ] Auto-scaling
-- [ ] Helm chart*
+- [x] Helm chart
 - [ ] Operator Prometheus metrics
 - [x] Redis cluster Prometheus metrics
 
