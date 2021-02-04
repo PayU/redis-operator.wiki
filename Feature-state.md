@@ -8,7 +8,7 @@
 - [ ] Scaling
 - [ ] Auto-scaling
 - [x] Helm chart
-- [ ] Operator Prometheus metrics
+- [x] Operator Prometheus metrics
 - [x] Redis cluster Prometheus metrics
 
 \* work-in-progress
