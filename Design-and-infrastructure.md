@@ -18,7 +18,7 @@ The following steps are done by the RedisCluster controller during an update, se
 
 ### Limitations
 
-All Redis nodes must have different IP addresses. This means that
+All Redis nodes must have different IP addresses. This introduces the following limitations:
 
 1. All pods must run an the same network and have different IPs
 2. Only one Redis instance can run on a pod
