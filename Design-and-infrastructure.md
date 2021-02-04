@@ -15,3 +15,10 @@ The following steps are done by the RedisCluster controller during an update, se
       4. Do a `FAILOVER` operation on the updated leader
 
 `MaxSurge` and `MaxUnavailable` options are currently not supported.
+
+### Limitations
+
+All Redis nodes must have different IP addresses. This means that
+
+1. All pods must run an the same network and have different IPs
+2. Only one Redis instance can run on a pod
