@@ -11,5 +11,6 @@
 - [x] Operator Prometheus metrics
 - [x] Redis cluster Prometheus metrics
 - [ ] Automatic rebalance after an availability zone failure
+- [ ] Cascading followers
 
 \* work-in-progress
