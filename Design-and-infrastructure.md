@@ -1,6 +1,7 @@
 ## Design and infrastructure
 
-The Redis operator currently supports the management of a Redis-cluster database, replication only. The minimal working setup that can be created and managed is made of 6 nodes 
+The Redis operator currently supports the management of a Redis-cluster database, replication only. The minimal working setup that can be created and managed is made of 6 nodes: 3 leaders and 1 follower for each leader.
+The operator can handle node failures as long as the leader quorum is possible.
 
 ### RedisCluster custom resource
 
