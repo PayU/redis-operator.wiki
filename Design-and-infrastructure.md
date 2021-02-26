@@ -1,5 +1,11 @@
 ## Design and infrastructure
 
+The Redis operator currently supports the management of a Redis-cluster database, replication only. The minimal working setup that can be created and managed is made of 6 nodes 
+
+### RedisCluster custom resource
+
+The RedisCluster CR is similar to a StatefulSet - it describes the layout of the Redis cluster in terms of leader and replica node count.
+
 ### Redis update
 
 The operator supports rolling updates. A rolling restart is applyed to each leader-follower group one my one, always in ascending order of the leader-number.
@@ -18,7 +24,9 @@ The following steps are done by the RedisCluster controller during an update, se
 
 ### Limitations
 
-The operator uniquely identifies all Redis nodes by their IP addresses. This introduces the following limitations:
+1. The operator uniquely identifies all Redis nodes by their IP addresses. This introduces the following limitations:
+    1. All pods must run on the same network and have different IPs.
+    2. Only one Redis instance can run on a pod.
 
-1. All pods must run on the same network and have different IPs
-2. Only one Redis instance can run on a pod
+2. Only one custom resource managed per namespace. Each Redis cluster will need its own operator deployment and unique select label for the pods.
+3. No cross-namespace support, the RedisCluster and operator deployment should be in the same namespace.
