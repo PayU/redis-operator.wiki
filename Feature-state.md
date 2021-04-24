@@ -10,7 +10,7 @@
 - [x] Helm chart
 - [x] Operator Prometheus metrics
 - [x] Redis cluster Prometheus metrics
-- [ ] Automatic rebalance after an availability zone failure
+- [ ] Automatic rebalance (after an availability zone failure or scaling down)
 - [ ] Cascading followers
 
 \* work-in-progress
