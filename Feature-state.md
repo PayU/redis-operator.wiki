@@ -12,6 +12,6 @@
 - [x] Redis cluster Prometheus metrics
 - [ ] Automatic rebalance (after an availability zone failure or scaling down)
 - [ ] Cascading followers
-- [ ] Support for ACL configuration*
+- [x] Support for ACL configuration
 
 \* work-in-progress
