@@ -31,3 +31,9 @@ The following steps are done by the RedisCluster controller during an update, se
 
 2. Only one custom resource managed per namespace. Each Redis cluster will need its own operator deployment and unique select label for the pods.
 3. No cross-namespace support, the RedisCluster and operator deployment should be in the same namespace.
+
+### Mandatory Kubernetes labels
+
+Some labels are important for the functioning of the cluster and they must be present:
+
+*TODO*
