@@ -92,6 +92,8 @@ Can be used as a metric that triggers alert for a threshold that is determined t
 
 When this counter reaches 10 healthy loops in a row, it ceases to get updated and a log is printed at info level "Cluster is in finalized state", which can indicates that the last process ended successfully, and we have a solid ground to assume stability for the cluster.
 
+Both can be presented when viewing redis-cluster-state-map configmap, using the command `watch kubectl -n <namespace of the cluster> describe configmap redis-cluster-state-map`.
+
 `MaxSurge` and `MaxUnavailable` options are currently not supported. //?
 
 ### Upgrading from v1.x.x of the operator to v2.x.x
