@@ -80,7 +80,7 @@ Upgrade/Update flow algorithm:
 * Otherwise perform the same process with followers (failover/reshard will be triggered only if the follower is by mistake left as master. it is not suppose to happen but the case is being recovered in case it will, anyhow it will be fixed in the recovery reconcile loops).
 * If no other not-up-to-date nodes left, declare successful upgrade and set state to recovery, if the recovery process will end up without handling any scenario, the state will be declared as [Ready].
 
-###Performing the process reliably:
+### Performing the process reliably:
 Every major change and a trigger of a flow that terminates pods intentionally and in particular doing so in scheduled rate, is always risky and although the complete most of the possible disaster flows should be supported by the operator at this point, it is still suggested that the flow will be escorted by someone who can access the logs and track the cluster view.
 
 The operator manages two counters as part of its routine: 
