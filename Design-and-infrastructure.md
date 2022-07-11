@@ -92,7 +92,9 @@ Can be used as a metric that triggers alert for a threshold that is determined t
 
 When this counter reaches 10 healthy loops in a row, it ceases to get updated and a log is printed at info level "Cluster is in finalized state", which can indicates that the last process ended successfully, and we have a solid ground to assume stability for the cluster.
 
-Both can be presented when viewing redis-cluster-state-map configmap, using the command `watch kubectl -n <namespace of the cluster> describe configmap redis-cluster-state-map`.
+Both can be presented when viewing redis-cluster-state-map configmap, using the command 
+
+`watch kubectl -n <namespace of the cluster> describe configmap redis-cluster-state-map`.
 
 `MaxSurge` and `MaxUnavailable` options are currently not supported. //?
 
@@ -129,6 +131,39 @@ The flow can be triggered by editing the spec of the rdc resource, for the param
 The rdc can be edited such that both will be changed at the same time (leaders will scale first, followers will scale second), regardless of the change (for example you can scale up leaders and down followers and vise versa, any combination of them is supported).
 
 In case of failure, the operator implements self-detecting mechanism that will recover the cluster and enter by itself to scale mode in case of incomplete scale request (that haven't been finalized to required state).
+
+## Trouble shooting
+The operator among the rest got upgraded also in terms of the rate it can handle multiple events of loss or misalignments, this was implemented by integrating to the operator ability to run some of the flows concurrently.
+In the heart of the idea to have an operator that will continuously sample and heal the Redis cluster, there stands the paradigm behind such implementation, as a big part of the code is implemented with a big hope to not to be used, but it is there just in case it will be needed one day. This one kind of contradicts the paradigm behind implementing event driven system which consider as good practice to have only code that we have intention to use, as a system that is driven by sudden events always holds the potential to trigger unconventional flows, whether if they are fully supported or not.
+As a general conclusion, we can say that there is always the risk of having the operator stuck due to an internal or external signal that having it blocked from being promoted.
+
+After simulating several of those scenarios, we are introducing new trouble shooting feature and as well suggested practices that can serve the user in case things go south.
+During a disaster that prevents the operator from performing properly, the operator can serve as a tool that triggers some of the flows atomicly, by using manual action.
+The list of the exposed entry points:
+* /fix: will trigger cluster fix
+* /rebalance: will trigger cluster rebalance
+* /forgetLostNodes: will trigger a flow of clearing cluster tables from non responding cluster nodes
+* /forceReconcile: will trigger reconcile loop manually in the middle of the current action (and cancel the activity of the current one)
+
+All of the above actions can be used for temporary manipulation of the cluster, until some stability is reached, and later on a decision of re creating the operator manager pod can be taken as an act of 'resetting the server safely' (kind of similar to CPR steps for the cluster before resetting). 
+
+* /reset: will terminate all Redis cluster pods and initialize new cluster. 
+
+[Warning] this action is protected by the flag 'exposeSensitiveEntryPoints' (see config file documentation), and will definitely lead to data loss if cluster is populated.
+
+### Failing scale & AZ awareness feature
+The operator implements AZ awareness, by using strong (hard) anti affinity rules that prevents from Redis pods from being scheduled on the same k8s workers. 
+The purpose is to separate leaders from each other and as well leaders from their replicas.
+
+This can lead to a problematic loop when not enough resources are presented on the cluster, as the operator will continuously try to create pods, wait for them to gain ip addresses, when at the other hand they will be stuck without being scheduled on available k8s worker nodes. They operator will keep waiting for them to be initialized / terminated without being able to perform any action the will break this loop of waiting.
+This scenario is not yet supported to be handled automatically, and as a best practice we suggest to make sure there are enough resources before deploying / scaling.
+
+In case the operator got stuck in the loop: 
+* Scale down by edit the rdc to have to minimal possible number of nodes for cluster (absolute minimum for the cluster is 3 leaders and zero followers).
+* Delete manually the nodes to be removed from the redis-cluster-state-map configmap.
+* Delete manually the pods to be removed by using kubectl commands
+* Trigger /fix, /rebalance, /forgetLostNodes, /forceReconcile by using the server entry points as manual intervention until stability is reached.
+* If non of the following works, cluster reset will be needed. It won't save the written data but at least it can prevent from the Redis cluster clients to continue to time out during their attempt to send additional data. 
 
 ## Limitations
 
