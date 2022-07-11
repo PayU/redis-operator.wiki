@@ -74,7 +74,7 @@ Upgrade/Update flow algorithm:
 * Retrieve the number of allowed nodes to be handled per each cycle at once (in small clusters, it is determined by heuristics, and in large clusters it can be determined by the used, see configuration file documentation)
 * Scan for not-up-to-date leaders
 * For each leader that is not up to date: As long as number of handled nodes per cycle didn't reach the maximum allowed, fail over the leader to one of its replicas, if there no other replicas in the set, reshard the leader (move all slots to other healthy leader), forget the node by all other healthy nodes, and delete pod.
-* If number of handled nodes reached the maximum allowed, return ad set the state to [Recovery]
+* If number of handled nodes reached the maximum allowed, return and set the state to [Recovery]
 * Recover from all lost nodes by re creating them, all the new nodes are up to date now.
 * If there still exists non-up-to-date-leaders, continue the same routine
 * Otherwise perform the same process with followers (failover/reshard will be triggered only if the follower is by mistake left as master. it is not suppose to happen but the case is being recovered in case it will, anyhow it will be fixed in the recovery reconcile loops).
