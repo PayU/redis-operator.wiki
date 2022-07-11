@@ -61,23 +61,74 @@ This flow is being triggered in two cases:
 
 
 
-### Redis update
+## Upgrade flow
 
-The operator supports rolling updates. A rolling restart is applyed to each leader-follower group one my one, always in ascending order of the leader-number.
+The operator supports rolling updates. 
 
-The following steps are done by the RedisCluster controller during an update, sequentially for each leader:
+A rolling restart can be triggered:
+* When a change in the resource metadata appear
+* Manually by demand when using the operator server entry point /upgrade
 
-1. Recreate the follower pods of a leader using the new Redis image
-2. Wait until data sync between followers and leader is complete
-3. Update the leader
-      1. Do a `FAILOVER` operation on one of the followers so it is promoted as new leader
-      2. Recreate the leader pod and add it as a follower of the node promoted during the previous step
-      3. Wait for data sync
-      4. Do a `FAILOVER` operation on the updated leader
+Upgrade/Update flow algorithm:
+* Get list of cluster pods
+* Retrieve the number of allowed nodes to be handled per each cycle at once (in small clusters, it is determined by heuristics, and in large clusters it can be determined by the used, see configuration file documentation)
+* Scan for not-up-to-date leaders
+* For each leader that is not up to date: As long as number of handled nodes per cycle didn't reach the maximum allowed, fail over the leader to one of its replicas, if there no other replicas in the set, reshard the leader (move all slots to other healthy leader), forget the node by all other healthy nodes, and delete pod.
+* If number of handled nodes reached the maximum allowed, return ad set the state to [Recovery]
+* Recover from all lost nodes by re creating them, all the new nodes are up to date now.
+* If there still exists non-up-to-date-leaders, continue the same routine
+* Otherwise perform the same process with followers (failover/reshard will be triggered only if the follower is by mistake left as master. it is not suppose to happen but the case is being recovered in case it will, anyhow it will be fixed in the recovery reconcile loops).
+* If no other not-up-to-date nodes left, declare successful upgrade and set state to recovery, if the recovery process will end up without handling any scenario, the state will be declared as [Ready].
 
-`MaxSurge` and `MaxUnavailable` options are currently not supported.
+###Performing the process reliably:
+Every major change and a trigger of a flow that terminates pods intentionally and in particular doing so in scheduled rate, is always risky and although the complete most of the possible disaster flows should be supported by the operator at this point, it is still suggested that the flow will be escorted by someone who can access the logs and track the cluster view.
 
-### Limitations
+The operator manages two counters as part of its routine: 
+* Number of non-healthy reconcile loops that got reported since the last healthy one
+
+Can be used as a metric that triggers alert for a threshold that is determined to present a considering state.
+
+* Number of healthy reconcile loops the recorded in a row since the last unhealthy one
+
+When this counter reaches 10 healthy loops in a row, it ceases to get updated and a log is printed at info level "Cluster is in finalized state", which can indicates that the last process ended successfully, and we have a solid ground to assume stability for the cluster.
+
+`MaxSurge` and `MaxUnavailable` options are currently not supported. //?
+
+### Upgrading from v1.x.x of the operator to v2.x.x
+Our last operator update required us to implement breaking changes in order to be able to support our new scale feature efficiently.
+* Redis pods (pods that hosts Redis node process) are now labeled with 'node-name' and 'leader-name' instead of 'node-number' and 'leader-number', which means the operator will parse the labels differently when listing the resources for maintenance purposes.
+The operator implements a flow that detects the old case and informing the user regard it.
+
+After several reconcile loops, the operator will enter by itself to a healthy state, and will print to the logs a row that reflects "Upgrade is required and can be triggered by using the entry point /upgrade".
+
+Please trigger it only when this line appear and not before.
+Running the upgrade easily can be performed by using the following commands:
+
+`kubectl -n <namespace of the cluster> port-forward <name of the *elected* manager pod> <chosen port>:8080`
+
+`curl -X POST localhost:<chosen port>/upgrade`
+
+* Recovery process got de-coupled from relying on rdc spec to estimate the required number of leaders and followers that should be present when recovery flow reaches the desired state. Instead it rely on a state map named 'redis-cluster-state-map', which holds the theoretical cluster state data. The operator implements an automatic flow of deriving the theoretical state of the cluster out of the spec at any point if it cannot find it using the k8s api. It will appear automatically as soon as the new operator will be deployed and elected.
+It is good practice to look for it and follow its form during the upgrade by running
+
+`watch kubectl -n <namespace of the cluster> describe configmap redis-cluster-state-map`
+
+* Naming convention for Redis pods changed to follow 'redis-node-x' for leaders, 'redis-node-x-y' for followers, where x indicates the number of the leader it related to (example: redis-node-0 is leader, redis-node-0-1 and redis-node-0-2 are his followers).
+The operator will manage this change automatically by deprecating old non-matching pods and create new pods that matches the new format instead of them.
+
+## Scale flow
+Cluster supports the following scale flows:
+* Scale up leaders
+* Scale up followers
+* Scale down leaders
+* Scale down followers
+
+The flow can be triggered by editing the spec of the rdc resource, for the parameters 'leaderCount' (will determine what is the expected number of leaders) and 'leaderFollowersCount' (will determine what is the expected number of followers per each leader).
+The rdc can be edited such that both will be changed at the same time (leaders will scale first, followers will scale second), regardless of the change (for example you can scale up leaders and down followers and vise versa, any combination of them is supported).
+
+In case of failure, the operator implements self-detecting mechanism that will recover the cluster and enter by itself to scale mode in case of incomplete scale request (that haven't been finalized to required state).
+
+## Limitations
 
 1. The operator uniquely identifies all Redis nodes by their IP addresses. This introduces the following limitations:
     1. All pods must run on the same network and have different IPs.
