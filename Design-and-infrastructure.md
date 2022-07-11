@@ -51,7 +51,7 @@ This flow also can be triggered as a result of scaling up followers request in c
 
 >  Creation of new leader
 
-Creating new leader is basically a flow of 'scaling up' the number of leader in the cluster, i.e create node that will take part in the next rebalance operation and at the end of it, will hold a responsibility over range of slots with an ability to populate them with data.
+Creating new leader is basically a flow of 'scaling up' the number of leaders in the cluster, i.e create node that will take part in the next rebalance operation and at the end of it, will hold a responsibility over range of slots with an ability to populate them with data.
 This flow is being triggered in two cases:
 * Loss of a complete replica set, master and all of its followers (zero or more)
 * Scale up cluster
@@ -71,7 +71,7 @@ A rolling restart can be triggered:
 
 Upgrade/Update flow algorithm:
 * Get list of cluster pods
-* Retrieve the number of allowed nodes to be handled per each cycle at once (in small clusters, it is determined by heuristics, and in large clusters it can be determined by the used, see configuration file documentation)
+* Retrieve the number of allowed nodes to be handled per each cycle at once (in small clusters, it is determined by heuristics, and in large clusters it can be determined by the user, see configuration file documentation)
 * Scan for not-up-to-date leaders
 * For each leader that is not up to date: As long as number of handled nodes per cycle didn't reach the maximum allowed, fail over the leader to one of its replicas, if there no other replicas in the set, reshard the leader (move all slots to other healthy leader), forget the node by all other healthy nodes, and delete pod.
 * If number of handled nodes reached the maximum allowed, return and set the state to [Recovery]
