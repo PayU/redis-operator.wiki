@@ -134,6 +134,7 @@ In case of failure, the operator implements self-detecting mechanism that will r
 
 ## Trouble shooting
 The operator among the rest got upgraded also in terms of the rate it can handle multiple events of loss or misalignments, this was implemented by integrating to the operator ability to run some of the flows concurrently.
+
 In the heart of the idea to have an operator that will continuously sample and heal the Redis cluster, there stands the paradigm behind such implementation, as a big part of the code is implemented with a big hope to not to be used, but it is there just in case it will be needed one day. This one kind of contradicts the paradigm behind implementing event driven system which consider as good practice to have only code that we have intention to use, as a system that is driven by sudden events always holds the potential to trigger unconventional flows, whether if they are fully supported or not.
 As a general conclusion, we can say that there is always the risk of having the operator stuck due to an internal or external signal that having it blocked from being promoted.
 
