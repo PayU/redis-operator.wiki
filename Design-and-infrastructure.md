@@ -88,7 +88,7 @@ The operator manages two counters as part of its routine:
 
 Can be used as a metric that triggers alert for a threshold that is determined to present a considering state.
 
-* Number of healthy reconcile loops the recorded in a row since the last unhealthy one
+* Number of healthy reconcile loops in a row since the last unhealthy one
 
 When this counter reaches 10 healthy loops in a row, it ceases to get updated and a log is printed at info level "Cluster is in finalized state", which can indicates that the last process ended successfully, and we have a solid ground to assume stability for the cluster.
 
