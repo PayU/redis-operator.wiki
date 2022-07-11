@@ -51,7 +51,7 @@ This flow also can be triggered as a result of scaling up followers request in c
 
 >  Creation of new leader
 
-Creating new leader is basically a flow of 'scaling up' the number of leader in the cluster, i.e create node that will take part in the next rebalance operation and at the end of it, will hold a responsibility over range of slots in matter of writing to data to them.
+Creating new leader is basically a flow of 'scaling up' the number of leader in the cluster, i.e create node that will take part in the next rebalance operation and at the end of it, will hold a responsibility over range of slots with an ability to populate them with data.
 This flow is being triggered in two cases:
 * Loss of a complete replica set, master and all of its followers (zero or more)
 * Scale up cluster
