@@ -77,7 +77,7 @@ Upgrade/Update flow algorithm:
 * If number of handled nodes reached the maximum allowed, return and set the state to [Recovery]
 * Recover from all lost nodes by re creating them, all the new nodes are up to date now.
 * If there still exists non-up-to-date-leaders, continue the same routine
-* Otherwise perform the same process with followers (failover/reshard will be triggered only if the follower is by mistake left as master. it is not suppose to happen but the case is being recovered in case it will, anyhow it will be fixed in the recovery reconcile loops).
+* Otherwise perform the same process with followers (failover/reshard will be triggered only if the replica is by mistake left as master. it is not suppose to happen but the case is being recovered in case it will, anyhow it will be fixed in the recovery reconcile loops).
 * If no other not-up-to-date nodes left, declare successful upgrade and set state to recovery, if the recovery process will end up without handling any scenario, the state will be declared as [Ready].
 
 ### Performing the process reliably:
