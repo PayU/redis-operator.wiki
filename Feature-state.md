@@ -5,12 +5,12 @@
 - [x] Auto-recovery for failing nodes
 - [x] Rolling updates
 - [ ] Persistance
-- [x] Scaling*
+- [x] Scaling
 - [ ] Auto-scaling
 - [x] Helm chart
 - [x] Operator Prometheus metrics
 - [x] Redis cluster Prometheus metrics
-- [ ] Automatic rebalance (after an availability zone failure or scaling down)
+- [x] Automatic rebalance (after an availability zone failure or scaling down)
 - [ ] Cascading followers
 - [x] Support for ACL configuration
 
