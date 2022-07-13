@@ -100,6 +100,9 @@ Both can be presented when viewing redis-cluster-state-map configmap, using the 
 
 ### Upgrading from v1.x.x of the operator to v2.x.x
 Our last operator update required us to implement breaking changes in order to be able to support our new scale feature efficiently.
+
+// todo: mention operator.conf file update
+
 * Redis pods (pods that hosts Redis node process) are now labeled with 'node-name' and 'leader-name' instead of 'node-number' and 'leader-number', which means the operator will parse the labels differently when listing the resources for maintenance purposes.
 The operator implements a flow that detects the old case and informing the user regard it.
 
